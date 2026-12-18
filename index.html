@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="./assets/main-Dtod2T8p.js"></script>
+    <script type="module" crossorigin src="./assets/main-Cb3oNySN.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
     <link rel="modulepreload" crossorigin href="./assets/CanvasPool-CxWesItv.js">
     <link rel="modulepreload" crossorigin href="./assets/Filter-VhWdsLns.js">
@@ -26,7 +26,7 @@
     <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-Bz8u6FML.js">
     <link rel="modulepreload" crossorigin href="./assets/GraphicsContext-CRby8oqU.js">
     <link rel="modulepreload" crossorigin href="./assets/getTexelRangeRects-B4FJHZZo.js">
-    <link rel="stylesheet" crossorigin href="./assets/main-CDI7P2mT.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-CjYvix45.css">
   </head>
   <body>
     <div id="stage"></div>
@@ -108,7 +108,7 @@
           <span id="moreBadge" class="story-badge" hidden>!</span>
         </button>
         <div id="morePanel" class="more-panel" hidden>
-          <button id="itemBtn" class="pill pill-btn shop-entry" type="button" title="アイテム（カーソル・スタンプ）">
+          <button id="itemBtn" class="pill pill-btn shop-entry" type="button" title="アイテム（カーソル・スタンプ・名前枠）">
             <img src="assets/ui/items.png" alt="" class="ic" draggable="false" />
             <b>アイテム</b>
             <span id="itemBadge" class="story-badge new-badge" hidden>NEW</span>
@@ -177,7 +177,7 @@
         <span id="eventBadge" class="story-badge" hidden>0</span>
       </button>
     </div>
-    <!-- アイテム（いろいろの中）: カーソルとスタンプのどちらかを選ぶ -->
+    <!-- アイテム（いろいろの中）: カーソル・スタンプ・名前枠のどれかを選ぶ -->
     <div id="itemModal" class="modal" hidden>
       <div class="modal-card item-card" role="dialog" aria-modal="true" aria-labelledby="itemTitle">
         <div class="shop-head">
@@ -197,6 +197,12 @@
             <b>スタンプ</b>
             <small>輪にセットする</small>
             <span id="stampNew" class="story-badge new-badge" hidden>NEW</span>
+          </button>
+          <button id="plateBtn" class="item-choice" type="button" title="名前枠を付けかえる">
+            <img id="plateBtnIc" src="" alt="" class="plate-ic" draggable="false" />
+            <b>名前枠</b>
+            <small>付けかえる</small>
+            <span id="plateNew" class="story-badge new-badge" hidden>NEW</span>
           </button>
         </div>
       </div>
@@ -583,10 +589,6 @@
           <span class="shop-coins">集めた <b id="cursorCount">0</b></span>
           <button id="cursorClose" class="icon-btn book-close" type="button" title="閉じる">×</button>
         </div>
-        <div class="cursor-tabs" role="tablist">
-          <button id="cursorTabDeco" class="cursor-tab on" type="button" role="tab">カーソル</button>
-          <button id="cursorTabPlate" class="cursor-tab" type="button" role="tab">名前枠<span id="plateNew" class="story-badge new-badge" hidden>NEW</span></button>
-        </div>
         <div id="cursorPaneDeco" class="cursor-pane">
         <p id="cursorNow" class="cursor-now"></p>
         <div class="cursor-settings">
@@ -598,7 +600,19 @@
         <div id="cursorList" class="deco-list"></div>
         <p class="gacha-note">デコはガチャで集める。付けたデコは、ほかの人の画面のあなたのカーソルに出る。「自分のカーソルを変える」をオンにすると、自分の画面のカーソルもデコになる</p>
         </div>
-        <div id="cursorPanePlate" class="cursor-pane" hidden>
+      </div>
+    </div>
+
+    <!-- 名前枠: 集めた名前枠を付けかえる（アイテムの中の3つ目） -->
+    <div id="plateModal" class="modal" hidden>
+      <div class="modal-card cursor-box" role="dialog" aria-modal="true" aria-labelledby="plateTitle">
+        <div class="shop-head">
+          <img src="assets/ui/gacha.png" alt="" />
+          <b id="plateTitle">名前枠</b>
+          <span class="shop-coins">集めた <b id="plateCount">0</b></span>
+          <button id="plateClose" class="icon-btn book-close" type="button" title="閉じる">×</button>
+        </div>
+        <div class="cursor-pane">
           <div class="plate-now"><div id="plateLive" class="plate-live-host"></div><p id="plateNow" class="cursor-now"></p></div>
           <div id="plateList" class="deco-list plate-list"></div>
           <p class="gacha-note">名前枠はガチャで集める。付けた名前枠は、ほかの人の画面のあなたのカーソルの名前に出る</p>
